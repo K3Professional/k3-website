@@ -124,3 +124,38 @@ collections:
             fields:
               - { label: Credential, name: title, widget: string, hint: "For example “15+ years hiring and leading teams”" }
               - { label: Detail, name: detail, widget: string, required: false }
+
+  # Job & career fairs (Resource Center). One file per fair. The weekly Claude
+  # run adds these as a pull request; the team can add one here too. A fair
+  # drops off the site by itself once its day has passed.
+  - name: career-fairs
+    label: Career Fairs
+    label_singular: Career Fair
+    description: "Add a job or career fair. Only add fairs you have checked on the organizer's own page. Past fairs disappear from the site automatically."
+    folder: content/career-fairs
+    create: true
+    extension: json
+    format: json
+    slug: "{{fields.date}}-{{fields.name}}"
+    identifier_field: name
+    summary: "{{date}} · {{name}} ({{state}})"
+    sortable_fields: ["date", "name", "state"]
+    editor:
+      preview: false
+    fields:
+      - { label: Event name, name: name, widget: string }
+      - { label: Date, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", picker_utc: true }
+      - { label: Last day (multi-day events only), name: end_date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", picker_utc: true, required: false }
+      - { label: Time, name: time, widget: string, required: false, hint: "e.g. 10 AM – 2 PM ET" }
+      - { label: Format, name: format, widget: select, options: ["In person", "Virtual", "Hybrid"], default: "In person" }
+      - { label: Type of fair, name: audience, widget: select, options: ["General", "Veterans & military", "College & entry level", "Healthcare", "Tech & engineering", "Government", "Diversity", "Trades & manufacturing", "Other"], default: "General" }
+      - { label: Venue, name: venue, widget: string, required: false }
+      - { label: Street address, name: address, widget: string, required: false }
+      - { label: City, name: city, widget: string, required: false }
+      - { label: State, name: state, widget: select, required: false, hint: "Leave empty only for a virtual fair open to everyone.", options: [{ label: "Alabama", value: "AL" }, { label: "Alaska", value: "AK" }, { label: "Arizona", value: "AZ" }, { label: "Arkansas", value: "AR" }, { label: "California", value: "CA" }, { label: "Colorado", value: "CO" }, { label: "Connecticut", value: "CT" }, { label: "Delaware", value: "DE" }, { label: "District of Columbia", value: "DC" }, { label: "Florida", value: "FL" }, { label: "Georgia", value: "GA" }, { label: "Hawaii", value: "HI" }, { label: "Idaho", value: "ID" }, { label: "Illinois", value: "IL" }, { label: "Indiana", value: "IN" }, { label: "Iowa", value: "IA" }, { label: "Kansas", value: "KS" }, { label: "Kentucky", value: "KY" }, { label: "Louisiana", value: "LA" }, { label: "Maine", value: "ME" }, { label: "Maryland", value: "MD" }, { label: "Massachusetts", value: "MA" }, { label: "Michigan", value: "MI" }, { label: "Minnesota", value: "MN" }, { label: "Mississippi", value: "MS" }, { label: "Missouri", value: "MO" }, { label: "Montana", value: "MT" }, { label: "Nebraska", value: "NE" }, { label: "Nevada", value: "NV" }, { label: "New Hampshire", value: "NH" }, { label: "New Jersey", value: "NJ" }, { label: "New Mexico", value: "NM" }, { label: "New York", value: "NY" }, { label: "North Carolina", value: "NC" }, { label: "North Dakota", value: "ND" }, { label: "Ohio", value: "OH" }, { label: "Oklahoma", value: "OK" }, { label: "Oregon", value: "OR" }, { label: "Pennsylvania", value: "PA" }, { label: "Puerto Rico", value: "PR" }, { label: "Rhode Island", value: "RI" }, { label: "South Carolina", value: "SC" }, { label: "South Dakota", value: "SD" }, { label: "Tennessee", value: "TN" }, { label: "Texas", value: "TX" }, { label: "Utah", value: "UT" }, { label: "Vermont", value: "VT" }, { label: "Virginia", value: "VA" }, { label: "Washington", value: "WA" }, { label: "West Virginia", value: "WV" }, { label: "Wisconsin", value: "WI" }, { label: "Wyoming", value: "WY" }] }
+      - { label: ZIP code, name: zip, widget: string, required: false, hint: "Needed for the ZIP search to find it." }
+      - { label: Organizer, name: organizer, widget: string, required: false }
+      - { label: Cost, name: cost, widget: string, required: false, hint: "e.g. Free for job seekers" }
+      - { label: Official event page, name: url, widget: string, hint: "The organizer's own page, where people register (starts with https://)." }
+      - { label: Checked on, name: checked, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", picker_utc: true, required: false, hint: "The day someone confirmed the details on the event page." }
+      - { label: Show on the site, name: approved, widget: boolean, default: true, hint: "Untick to hold a submitted fair until it's checked." }

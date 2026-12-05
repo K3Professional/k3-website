@@ -40,7 +40,7 @@ SOCIAL = [
 # The logo is the link home. Resumaire is reached from every pricing button
 # and the footer, so the header keeps to K3's own pages.
 NAV = [("/#services-pricing", "Services"), ("/concierge", "Concierge"),
-       ("/remote-careers", "Job Hub"), ("/certifications", "Certifications"),
+       ("/remote-careers", "Job Hub"), ("/resources", "Resources"),
        ("/blog", "Blog"), ("/about", "About"), ("/contact", "Contact")]
 
 SHARE_IMAGE = DOMAIN + "/images/share.png"
@@ -50,6 +50,7 @@ def header(path):
     links = []
     for href, label in NAV:
         active = href.startswith("/") and not href.startswith("/#") and (path == href or path.startswith(href + "/"))
+        active = active or (href == "/resources" and path.startswith("/career-fairs"))
         cls = ' class="active"' if active else ""
         links.append(f'<a href="{href}"{cls}>{label}</a>')
     nav = "\n      ".join(links)
@@ -94,7 +95,9 @@ def footer():
         <ul>
           <li><a href="/about">About Us</a></li>
           <li><a href="/remote-careers">Job Hub</a></li>
-          <li><a href="/certifications">Certifications &amp; Resources</a></li>
+          <li><a href="/resources">Resource Center</a></li>
+          <li><a href="/career-fairs">Job &amp; Career Fairs</a></li>
+          <li><a href="/certifications">Certifications</a></li>
           <li><a href="/blog">Blog</a></li>
           <li><a href="{{{{RESUMAIRE}}}}">Resumaire</a></li>
           <li><a href="/contact">Contact</a></li>
@@ -525,6 +528,10 @@ index_meta = {"title": "Career Advice Blog | K3 Professional Services",
               "active": "blog", "path": "/blog"}
 write_page("blog.html", index_meta, blog_index_body(posts))
 sitemap.append((DOMAIN + "/blog", posts[0]["date"] if posts else BUILT))
+
+# Resource Center, career fairs and one page per state (src/career_fairs.py).
+import career_fairs  # noqa: E402
+career_fairs.build(write_page, sitemap, BUILT, OUT)
 
 sitemap.sort()
 (OUT / "sitemap.xml").write_text(

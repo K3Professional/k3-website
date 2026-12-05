@@ -1,0 +1,370 @@
+{
+  "_note": "Edit this file to change a link. Job bank URLs came from CareerOneStop's state job bank page (checked 2026-11-09). Unemployment and workforce links go to the Department of Labor's own CareerOneStop finders, which stay correct when a state changes its site.",
+  "_checked": "2026-11-09",
+  "states": [
+    {
+      "code": "AL",
+      "name": "Alabama",
+      "jobBank": "https://alabamaworks.workforce.alabama.gov/vosnet/Default.aspx",
+      "unemployment": "https://www.careeronestop.org/LocalHelp/UnemploymentBenefits/find-unemployment-benefits.aspx?location=AL&persist=true",
+      "workforce": "https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx?location=AL&persist=true"
+    },
+    {
+      "code": "AK",
+      "name": "Alaska",
+      "jobBank": "https://alaskajobs.alaska.gov/vosnet/Default.aspx",
+      "unemployment": "https://www.careeronestop.org/LocalHelp/UnemploymentBenefits/find-unemployment-benefits.aspx?location=AK&persist=true",
+      "workforce": "https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx?location=AK&persist=true"
+    },
+    {
+      "code": "AZ",
+      "name": "Arizona",
+      "jobBank": "https://www.azjobconnection.gov/",
+      "unemployment": "https://www.careeronestop.org/LocalHelp/UnemploymentBenefits/find-unemployment-benefits.aspx?location=AZ&persist=true",
+      "workforce": "https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx?location=AZ&persist=true"
+    },
+    {
+      "code": "AR",
+      "name": "Arkansas",
+      "jobBank": "https://www.arjoblink.arkansas.gov/",
+      "unemployment": "https://www.careeronestop.org/LocalHelp/UnemploymentBenefits/find-unemployment-benefits.aspx?location=AR&persist=true",
+      "workforce": "https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx?location=AR&persist=true"
+    },
+    {
+      "code": "CA",
+      "name": "California",
+      "jobBank": "https://www.caljobs.ca.gov/vosnet/Default.aspx",
+      "unemployment": "https://www.careeronestop.org/LocalHelp/UnemploymentBenefits/find-unemployment-benefits.aspx?location=CA&persist=true",
+      "workforce": "https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx?location=CA&persist=true"
+    },
+    {
+      "code": "CO",
+      "name": "Colorado",
+      "jobBank": "https://myservices.connectingcolorado.gov/oneflow/rsitehome.aspx",
+      "unemployment": "https://www.careeronestop.org/LocalHelp/UnemploymentBenefits/find-unemployment-benefits.aspx?location=CO&persist=true",
+      "workforce": "https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx?location=CO&persist=true"
+    },
+    {
+      "code": "CT",
+      "name": "Connecticut",
+      "jobBank": "https://www.cthires.com/",
+      "unemployment": "https://www.careeronestop.org/LocalHelp/UnemploymentBenefits/find-unemployment-benefits.aspx?location=CT&persist=true",
+      "workforce": "https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx?location=CT&persist=true"
+    },
+    {
+      "code": "DE",
+      "name": "Delaware",
+      "jobBank": "https://joblink.delaware.gov/",
+      "unemployment": "https://www.careeronestop.org/LocalHelp/UnemploymentBenefits/find-unemployment-benefits.aspx?location=DE&persist=true",
+      "workforce": "https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx?location=DE&persist=true"
+    },
+    {
+      "code": "DC",
+      "name": "District of Columbia",
+      "jobBank": "https://www.dcnetworks.org/vosnet/Default.aspx",
+      "unemployment": "https://www.careeronestop.org/LocalHelp/UnemploymentBenefits/find-unemployment-benefits.aspx?location=DC&persist=true",
+      "workforce": "https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx?location=DC&persist=true"
+    },
+    {
+      "code": "FL",
+      "name": "Florida",
+      "jobBank": "https://www.employflorida.com/vosnet/Default.aspx",
+      "unemployment": "https://www.careeronestop.org/LocalHelp/UnemploymentBenefits/find-unemployment-benefits.aspx?location=FL&persist=true",
+      "workforce": "https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx?location=FL&persist=true"
+    },
+    {
+      "code": "GA",
+      "name": "Georgia",
+      "jobBank": "https://www.worksourcegaportal.com/vosnet/Default.aspx",
+      "unemployment": "https://www.careeronestop.org/LocalHelp/UnemploymentBenefits/find-unemployment-benefits.aspx?location=GA&persist=true",
+      "workforce": "https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx?location=GA&persist=true"
+    },
+    {
+      "code": "HI",
+      "name": "Hawaii",
+      "jobBank": "https://www.hirenethawaii.com/vosnet/Default.aspx",
+      "unemployment": "https://www.careeronestop.org/LocalHelp/UnemploymentBenefits/find-unemployment-benefits.aspx?location=HI&persist=true",
+      "workforce": "https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx?location=HI&persist=true"
+    },
+    {
+      "code": "ID",
+      "name": "Idaho",
+      "jobBank": "https://idahoworks.gov/",
+      "unemployment": "https://www.careeronestop.org/LocalHelp/UnemploymentBenefits/find-unemployment-benefits.aspx?location=ID&persist=true",
+      "workforce": "https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx?location=ID&persist=true"
+    },
+    {
+      "code": "IL",
+      "name": "Illinois",
+      "jobBank": "https://illinoisjoblink.illinois.gov/",
+      "unemployment": "https://www.careeronestop.org/LocalHelp/UnemploymentBenefits/find-unemployment-benefits.aspx?location=IL&persist=true",
+      "workforce": "https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx?location=IL&persist=true"
+    },
+    {
+      "code": "IN",
+      "name": "Indiana",
+      "jobBank": "https://www.indianacareerconnect.com/vosnet/Default.aspx",
+      "unemployment": "https://www.careeronestop.org/LocalHelp/UnemploymentBenefits/find-unemployment-benefits.aspx?location=IN&persist=true",
+      "workforce": "https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx?location=IN&persist=true"
+    },
+    {
+      "code": "IA",
+      "name": "Iowa",
+      "jobBank": "https://www.iowaworks.gov/vosnet/Default.aspx",
+      "unemployment": "https://www.careeronestop.org/LocalHelp/UnemploymentBenefits/find-unemployment-benefits.aspx?location=IA&persist=true",
+      "workforce": "https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx?location=IA&persist=true"
+    },
+    {
+      "code": "KS",
+      "name": "Kansas",
+      "jobBank": "https://www.kansasworks.com/",
+      "unemployment": "https://www.careeronestop.org/LocalHelp/UnemploymentBenefits/find-unemployment-benefits.aspx?location=KS&persist=true",
+      "workforce": "https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx?location=KS&persist=true"
+    },
+    {
+      "code": "KY",
+      "name": "Kentucky",
+      "jobBank": "https://kyjobs.usnlx.com/jobs/",
+      "unemployment": "https://www.careeronestop.org/LocalHelp/UnemploymentBenefits/find-unemployment-benefits.aspx?location=KY&persist=true",
+      "workforce": "https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx?location=KY&persist=true"
+    },
+    {
+      "code": "LA",
+      "name": "Louisiana",
+      "jobBank": "https://www.louisianaworks.net/hire/vosnet/Default.aspx",
+      "unemployment": "https://www.careeronestop.org/LocalHelp/UnemploymentBenefits/find-unemployment-benefits.aspx?location=LA&persist=true",
+      "workforce": "https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx?location=LA&persist=true"
+    },
+    {
+      "code": "ME",
+      "name": "Maine",
+      "jobBank": "https://joblink.maine.gov/",
+      "unemployment": "https://www.careeronestop.org/LocalHelp/UnemploymentBenefits/find-unemployment-benefits.aspx?location=ME&persist=true",
+      "workforce": "https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx?location=ME&persist=true"
+    },
+    {
+      "code": "MD",
+      "name": "Maryland",
+      "jobBank": "https://mwejobs.maryland.gov/vosnet/Default.aspx",
+      "unemployment": "https://www.careeronestop.org/LocalHelp/UnemploymentBenefits/find-unemployment-benefits.aspx?location=MD&persist=true",
+      "workforce": "https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx?location=MD&persist=true"
+    },
+    {
+      "code": "MA",
+      "name": "Massachusetts",
+      "jobBank": "https://jobquest.mass.gov/",
+      "unemployment": "https://www.careeronestop.org/LocalHelp/UnemploymentBenefits/find-unemployment-benefits.aspx?location=MA&persist=true",
+      "workforce": "https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx?location=MA&persist=true"
+    },
+    {
+      "code": "MI",
+      "name": "Michigan",
+      "jobBank": "https://www.mitalent.org/",
+      "unemployment": "https://www.careeronestop.org/LocalHelp/UnemploymentBenefits/find-unemployment-benefits.aspx?location=MI&persist=true",
+      "workforce": "https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx?location=MI&persist=true"
+    },
+    {
+      "code": "MN",
+      "name": "Minnesota",
+      "jobBank": "https://careerforce.mn.gov/",
+      "unemployment": "https://www.careeronestop.org/LocalHelp/UnemploymentBenefits/find-unemployment-benefits.aspx?location=MN&persist=true",
+      "workforce": "https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx?location=MN&persist=true"
+    },
+    {
+      "code": "MS",
+      "name": "Mississippi",
+      "jobBank": "https://wings.mdes.ms.gov/wings/welcome.jsp",
+      "unemployment": "https://www.careeronestop.org/LocalHelp/UnemploymentBenefits/find-unemployment-benefits.aspx?location=MS&persist=true",
+      "workforce": "https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx?location=MS&persist=true"
+    },
+    {
+      "code": "MO",
+      "name": "Missouri",
+      "jobBank": "https://jobs.mo.gov/",
+      "unemployment": "https://www.careeronestop.org/LocalHelp/UnemploymentBenefits/find-unemployment-benefits.aspx?location=MO&persist=true",
+      "workforce": "https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx?location=MO&persist=true"
+    },
+    {
+      "code": "MT",
+      "name": "Montana",
+      "jobBank": "https://montanaworks.gov/",
+      "unemployment": "https://www.careeronestop.org/LocalHelp/UnemploymentBenefits/find-unemployment-benefits.aspx?location=MT&persist=true",
+      "workforce": "https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx?location=MT&persist=true"
+    },
+    {
+      "code": "NE",
+      "name": "Nebraska",
+      "jobBank": "https://neworks.nebraska.gov/vosnet/Default.aspx",
+      "unemployment": "https://www.careeronestop.org/LocalHelp/UnemploymentBenefits/find-unemployment-benefits.aspx?location=NE&persist=true",
+      "workforce": "https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx?location=NE&persist=true"
+    },
+    {
+      "code": "NV",
+      "name": "Nevada",
+      "jobBank": "https://www.employnv.gov/vosnet/Default.aspx",
+      "unemployment": "https://www.careeronestop.org/LocalHelp/UnemploymentBenefits/find-unemployment-benefits.aspx?location=NV&persist=true",
+      "workforce": "https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx?location=NV&persist=true"
+    },
+    {
+      "code": "NH",
+      "name": "New Hampshire",
+      "jobBank": "https://nhworksjobmatch.nhes.nh.gov/vosnet/Default.aspx",
+      "unemployment": "https://www.careeronestop.org/LocalHelp/UnemploymentBenefits/find-unemployment-benefits.aspx?location=NH&persist=true",
+      "workforce": "https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx?location=NH&persist=true"
+    },
+    {
+      "code": "NJ",
+      "name": "New Jersey",
+      "jobBank": "https://nj.gov/labor/career-services/",
+      "unemployment": "https://www.careeronestop.org/LocalHelp/UnemploymentBenefits/find-unemployment-benefits.aspx?location=NJ&persist=true",
+      "workforce": "https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx?location=NJ&persist=true"
+    },
+    {
+      "code": "NM",
+      "name": "New Mexico",
+      "jobBank": "https://www.jobs.dws.nm.gov/",
+      "unemployment": "https://www.careeronestop.org/LocalHelp/UnemploymentBenefits/find-unemployment-benefits.aspx?location=NM&persist=true",
+      "workforce": "https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx?location=NM&persist=true"
+    },
+    {
+      "code": "NY",
+      "name": "New York",
+      "jobBank": "https://newyork.usnlx.com/index.asp",
+      "unemployment": "https://www.careeronestop.org/LocalHelp/UnemploymentBenefits/find-unemployment-benefits.aspx?location=NY&persist=true",
+      "workforce": "https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx?location=NY&persist=true"
+    },
+    {
+      "code": "NC",
+      "name": "North Carolina",
+      "jobBank": "https://www.ncworks.gov/vosnet/Default.aspx",
+      "unemployment": "https://www.careeronestop.org/LocalHelp/UnemploymentBenefits/find-unemployment-benefits.aspx?location=NC&persist=true",
+      "workforce": "https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx?location=NC&persist=true"
+    },
+    {
+      "code": "ND",
+      "name": "North Dakota",
+      "jobBank": "https://www.ndworkforceconnection.com/vosnet/Default.aspx",
+      "unemployment": "https://www.careeronestop.org/LocalHelp/UnemploymentBenefits/find-unemployment-benefits.aspx?location=ND&persist=true",
+      "workforce": "https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx?location=ND&persist=true"
+    },
+    {
+      "code": "OH",
+      "name": "Ohio",
+      "jobBank": "https://ohiomeansjobs.ohio.gov/home",
+      "unemployment": "https://www.careeronestop.org/LocalHelp/UnemploymentBenefits/find-unemployment-benefits.aspx?location=OH&persist=true",
+      "workforce": "https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx?location=OH&persist=true"
+    },
+    {
+      "code": "OK",
+      "name": "Oklahoma",
+      "jobBank": "https://www.employoklahoma.gov/",
+      "unemployment": "https://www.careeronestop.org/LocalHelp/UnemploymentBenefits/find-unemployment-benefits.aspx?location=OK&persist=true",
+      "workforce": "https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx?location=OK&persist=true"
+    },
+    {
+      "code": "OR",
+      "name": "Oregon",
+      "jobBank": "https://secure.emp.state.or.us/jobs/index.cfm?bkmk=w9",
+      "unemployment": "https://www.careeronestop.org/LocalHelp/UnemploymentBenefits/find-unemployment-benefits.aspx?location=OR&persist=true",
+      "workforce": "https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx?location=OR&persist=true"
+    },
+    {
+      "code": "PA",
+      "name": "Pennsylvania",
+      "jobBank": "https://www.pacareerlink.pa.gov/jponline/Common/LandingPage/",
+      "unemployment": "https://www.careeronestop.org/LocalHelp/UnemploymentBenefits/find-unemployment-benefits.aspx?location=PA&persist=true",
+      "workforce": "https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx?location=PA&persist=true"
+    },
+    {
+      "code": "PR",
+      "name": "Puerto Rico",
+      "jobBank": "https://puertorico.usnlx.com/",
+      "unemployment": "https://www.careeronestop.org/LocalHelp/UnemploymentBenefits/find-unemployment-benefits.aspx?location=PR&persist=true",
+      "workforce": "https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx?location=PR&persist=true"
+    },
+    {
+      "code": "RI",
+      "name": "Rhode Island",
+      "jobBank": "https://www.employri.org/vosnet/Default.aspx",
+      "unemployment": "https://www.careeronestop.org/LocalHelp/UnemploymentBenefits/find-unemployment-benefits.aspx?location=RI&persist=true",
+      "workforce": "https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx?location=RI&persist=true"
+    },
+    {
+      "code": "SC",
+      "name": "South Carolina",
+      "jobBank": "https://jobs.scworks.org/vosnet/Default.aspx",
+      "unemployment": "https://www.careeronestop.org/LocalHelp/UnemploymentBenefits/find-unemployment-benefits.aspx?location=SC&persist=true",
+      "workforce": "https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx?location=SC&persist=true"
+    },
+    {
+      "code": "SD",
+      "name": "South Dakota",
+      "jobBank": "https://www.southdakotaworks.org/vosnet/Default.aspx",
+      "unemployment": "https://www.careeronestop.org/LocalHelp/UnemploymentBenefits/find-unemployment-benefits.aspx?location=SD&persist=true",
+      "workforce": "https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx?location=SD&persist=true"
+    },
+    {
+      "code": "TN",
+      "name": "Tennessee",
+      "jobBank": "https://www.tn.gov/jobs4tn",
+      "unemployment": "https://www.careeronestop.org/LocalHelp/UnemploymentBenefits/find-unemployment-benefits.aspx?location=TN&persist=true",
+      "workforce": "https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx?location=TN&persist=true"
+    },
+    {
+      "code": "TX",
+      "name": "Texas",
+      "jobBank": "https://www.workintexas.com/vosnet/Default.aspx",
+      "unemployment": "https://www.careeronestop.org/LocalHelp/UnemploymentBenefits/find-unemployment-benefits.aspx?location=TX&persist=true",
+      "workforce": "https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx?location=TX&persist=true"
+    },
+    {
+      "code": "UT",
+      "name": "Utah",
+      "jobBank": "https://jobs.utah.gov/index.html",
+      "unemployment": "https://www.careeronestop.org/LocalHelp/UnemploymentBenefits/find-unemployment-benefits.aspx?location=UT&persist=true",
+      "workforce": "https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx?location=UT&persist=true"
+    },
+    {
+      "code": "VT",
+      "name": "Vermont",
+      "jobBank": "https://www.vermontjoblink.com/",
+      "unemployment": "https://www.careeronestop.org/LocalHelp/UnemploymentBenefits/find-unemployment-benefits.aspx?location=VT&persist=true",
+      "workforce": "https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx?location=VT&persist=true"
+    },
+    {
+      "code": "VA",
+      "name": "Virginia",
+      "jobBank": "https://vawc.virginia.gov/vosnet/Default.aspx",
+      "unemployment": "https://www.careeronestop.org/LocalHelp/UnemploymentBenefits/find-unemployment-benefits.aspx?location=VA&persist=true",
+      "workforce": "https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx?location=VA&persist=true"
+    },
+    {
+      "code": "WA",
+      "name": "Washington",
+      "jobBank": "https://worksourcewa.com/",
+      "unemployment": "https://www.careeronestop.org/LocalHelp/UnemploymentBenefits/find-unemployment-benefits.aspx?location=WA&persist=true",
+      "workforce": "https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx?location=WA&persist=true"
+    },
+    {
+      "code": "WV",
+      "name": "West Virginia",
+      "jobBank": "https://workforcewv.org/individuals/",
+      "unemployment": "https://www.careeronestop.org/LocalHelp/UnemploymentBenefits/find-unemployment-benefits.aspx?location=WV&persist=true",
+      "workforce": "https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx?location=WV&persist=true"
+    },
+    {
+      "code": "WI",
+      "name": "Wisconsin",
+      "jobBank": "https://jobcenterofwisconsin.com/",
+      "unemployment": "https://www.careeronestop.org/LocalHelp/UnemploymentBenefits/find-unemployment-benefits.aspx?location=WI&persist=true",
+      "workforce": "https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx?location=WI&persist=true"
+    },
+    {
+      "code": "WY",
+      "name": "Wyoming",
+      "jobBank": "https://hire.wyo.gov/home",
+      "unemployment": "https://www.careeronestop.org/LocalHelp/UnemploymentBenefits/find-unemployment-benefits.aspx?location=WY&persist=true",
+      "workforce": "https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx?location=WY&persist=true"
+    }
+  ]
+}
