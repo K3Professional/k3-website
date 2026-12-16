@@ -39,7 +39,7 @@ SOCIAL = [
 
 # The logo is the link home. Resumaire is reached from every pricing button
 # and the footer, so the header keeps to K3's own pages.
-NAV = [("/#services-pricing", "Services"), ("/concierge", "Concierge"),
+NAV = [("/#services-pricing", "Services"), ("/hire-a-va", "Hire a VA"), ("/concierge", "Concierge"),
        ("/remote-careers", "Job Hub"), ("/resources", "Resources"),
        ("/blog", "Blog"), ("/about", "About"), ("/contact", "Contact")]
 
@@ -90,6 +90,7 @@ def footer():
           <li><a href="/resume-writing">Resume Writing</a></li>
           <li><a href="/interview-coaching">Interview Coaching</a></li>
           <li><a href="/concierge">Concierge</a></li>
+          <li><a href="/hire-a-va">Hire a Virtual Assistant</a></li>
         </ul>
         <h3 style="margin-top:28px">Company</h3>
         <ul>
