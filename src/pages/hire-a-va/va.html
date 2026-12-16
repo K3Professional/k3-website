@@ -1,0 +1,153 @@
+<!--
+title: VA Profile | K3 Virtual Assistants for US Businesses
+description: A K3 virtual assistant's profile and verified scorecard. Shortlist them and we set up an interview, with a K3 rep on the call.
+active: hire-a-va
+noindex: true
+-->
+<style>
+.vp-top{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.vp-avatar{width:110px;height:110px;border-radius:50%;object-fit:cover;flex:none;background:var(--green);color:var(--gold);display:flex;align-items:center;justify-content:center;font-family:var(--heading);font-weight:700;font-size:2.2rem;border:3px solid var(--gold)}
+.vp-badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.vp-badge{font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3)}
+.vp-badge.gold{background:var(--gold);color:var(--green-deep);border-color:var(--gold)}
+.vp-chips{display:flex;flex-wrap:wrap;gap:8px}
+.vp-chips span{background:#fff;border:1px solid var(--border);border-radius:999px;padding:6px 14px;font-size:.92rem}
+.vp-list{display:grid;grid-template-columns:1fr auto;gap:10px 14px;margin:0}
+.vp-list dt{color:var(--muted)}
+.vp-list dd{margin:0;font-weight:700;color:var(--green);text-align:right}
+.vp-side{display:flex;flex-direction:column;gap:20px}
+</style>
+
+<section class="hero page-hero">
+  <div class="container">
+    <p style="margin:0 0 18px"><a href="/hire-a-va/vas" style="color:var(--gold)">← All VAs</a></p>
+    <div class="vp-top" id="vp-top">
+      <span class="vp-avatar" id="vp-avatar" aria-hidden="true">…</span>
+      <div>
+        <h1 id="vp-name" style="margin:0">Loading…</h1>
+        <p class="lead" id="vp-sub" style="margin:6px 0 0"></p>
+        <div class="vp-badges" id="vp-badges"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container split" style="align-items:flex-start" id="vp-body" hidden>
+    <div>
+      <h2 id="vp-headline" style="font-size:1.6rem"></h2>
+      <p id="vp-about" style="white-space:pre-line"></p>
+      <h3 style="margin-top:28px">Skills</h3>
+      <div class="vp-chips" id="vp-skills"></div>
+      <h3 style="margin-top:24px">Tools</h3>
+      <div class="vp-chips" id="vp-tools"></div>
+      <div id="vp-cred-wrap" hidden style="margin-top:28px">
+        <div class="card">
+          <h3>Hear Them With a Client</h3>
+          <p>Open their K3 credential page to listen to a recorded mock client call, scored by a K3 reviewer.</p>
+          <a class="btn btn-outline" id="vp-cred" target="_blank" rel="noopener" href="#">Open K3 Credential Page</a>
+        </div>
+      </div>
+    </div>
+    <div class="vp-side">
+      <div class="card">
+        <span class="eyebrow">Verified by K3</span>
+        <dl class="vp-list" id="vp-verified" style="margin-top:12px"></dl>
+        <div id="vp-certs" style="margin-top:14px"></div>
+      </div>
+      <div class="card">
+        <span class="eyebrow">Availability</span>
+        <dl class="vp-list" id="vp-avail" style="margin-top:12px"></dl>
+      </div>
+      <div class="card" style="background:var(--green);color:#fff">
+        <p id="vp-price" style="margin:0 0 14px"></p>
+        <div class="btn-row" style="justify-content:flex-start">
+          <button type="button" class="btn btn-gold" id="vp-short">+ Add to Shortlist</button>
+          <a class="btn btn-outline" href="/hire-a-va#request" id="vp-request">Request an Interview</a>
+        </div>
+        <p class="small" style="margin:12px 0 0;color:#d6e4de">A K3 rep joins every interview. Contact details are shared once you sign with K3.</p>
+      </div>
+    </div>
+  </div>
+  <div class="container narrow center" id="vp-missing" hidden>
+    <div class="card">
+      <h3>This VA isn't listed right now</h3>
+      <p>They may have withdrawn from the directory. See the other VAs, or tell us what you need and we'll match you.</p>
+      <div class="btn-row"><a class="btn btn-gold" href="/hire-a-va/vas">See All VAs</a><a class="btn btn-outline" href="/hire-a-va#request">Get Matched</a></div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var KEY = 'k3_shortlist';
+  var VERIFY = 'https://vaph.k3professionalservices.com/verify?id=';
+  var id = new URLSearchParams(location.search).get('id') || '';
+  function $(x) { return document.getElementById(x); }
+  function el(tag, attrs, kids) {
+    var n = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) { if (k === 'text') n.textContent = attrs[k]; else if (k === 'class') n.className = attrs[k]; else n.setAttribute(k, attrs[k]); });
+    (kids || []).forEach(function (c) { if (c) n.appendChild(c); });
+    return n;
+  }
+  function shortlist() { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; } }
+  function save(s) { try { localStorage.setItem(KEY, JSON.stringify(s.slice(0, 10))); } catch (e) {} }
+  function row(list, k, v) { if (!v) return; list.appendChild(el('dt', { text: k })); list.appendChild(el('dd', { text: v })); }
+  function missing() { $('vp-name').textContent = 'VA not found'; $('vp-avatar').textContent = '?'; $('vp-missing').hidden = false; }
+  if (!/^[a-z0-9]{6,16}$/.test(id)) { missing(); return; }
+  fetch('https://resumaire.com/api/hire/vas/' + id).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+    if (!j || !j.va) return missing();
+    var va = j.va;
+    document.title = va.name + ' · ' + va.specialty + ' VA | K3';
+    $('vp-name').textContent = va.name;
+    $('vp-sub').textContent = va.specialty + ' VA' + (va.experience ? ' · ' + va.experience : '');
+    var av = $('vp-avatar');
+    if (va.photo) av.replaceWith(el('img', { class: 'vp-avatar', src: va.photo, alt: 'Photo of ' + va.name }));
+    else av.textContent = va.initials;
+    var b = $('vp-badges');
+    if (va.specialist) b.appendChild(el('span', { class: 'vp-badge gold', text: 'Specialist' }));
+    b.appendChild(el('span', { class: 'vp-badge', text: va.certified ? 'K3 Certified' : 'Not yet K3 Certified' }));
+    va.otherSpecialties.forEach(function (s) { b.appendChild(el('span', { class: 'vp-badge', text: s })); });
+    $('vp-headline').textContent = va.headline;
+    $('vp-about').textContent = va.about;
+    va.skills.forEach(function (s) { $('vp-skills').appendChild(el('span', { text: s })); });
+    va.tools.forEach(function (s) { $('vp-tools').appendChild(el('span', { text: s })); });
+    if (!va.skills.length) $('vp-skills').appendChild(el('span', { text: 'Ask in the interview' }));
+    if (!va.tools.length) $('vp-tools').appendChild(el('span', { text: 'Ask in the interview' }));
+    var v = $('vp-verified');
+    row(v, 'Certification', va.certified ? 'K3 Certified VA' : 'In progress');
+    row(v, '3-day work simulation', va.simulationPassed ? 'Passed' : null);
+    row(v, 'Typing test', va.typing ? va.typing.wpm + ' WPM' + (va.typing.accuracy ? ' · ' + va.typing.accuracy + '%' : '') : null);
+    row(v, 'English', va.english);
+    row(v, 'Internet', va.internet);
+    row(v, 'Power backup', va.powerBackup);
+    if (va.certificates.length) {
+      var c = $('vp-certs');
+      c.appendChild(el('p', { class: 'small', text: 'Certificates (checking a number shows the VA\'s full name):' }));
+      va.certificates.forEach(function (x) {
+        c.appendChild(el('p', { class: 'small', style: 'margin:4px 0' }, [document.createTextNode(x.program + ' · '), el('a', { href: VERIFY + encodeURIComponent(x.id), target: '_blank', rel: 'noopener', text: 'Check ' + x.id })]));
+      });
+    }
+    var a = $('vp-avail');
+    row(a, 'US hours', va.usHours || 'Ask in the interview');
+    row(a, 'Time zones', va.timeZones.length ? va.timeZones.join(', ') : null);
+    if (va.credentialUrl) { $('vp-cred').setAttribute('href', va.credentialUrl); $('vp-cred-wrap').hidden = false; }
+    $('vp-price').textContent = va.specialist ? 'Specialist plans from $560 a month.' : 'Plans from $480 a month.';
+    function paint() {
+      var on = shortlist().some(function (p) { return p.id === va.id; });
+      $('vp-short').textContent = on ? '✓ On Your Shortlist' : '+ Add to Shortlist';
+      $('vp-short').setAttribute('aria-pressed', String(on));
+    }
+    $('vp-short').addEventListener('click', function () {
+      var s = shortlist(); var i = s.findIndex(function (p) { return p.id === va.id; });
+      if (i >= 0) s.splice(i, 1); else s.push({ id: va.id, name: va.name });
+      save(s); paint();
+    });
+    $('vp-request').addEventListener('click', function () {
+      var s = shortlist(); if (!s.some(function (p) { return p.id === va.id; })) { s.push({ id: va.id, name: va.name }); save(s); }
+    });
+    paint();
+    $('vp-body').hidden = false;
+  }).catch(missing);
+})();
+</script>

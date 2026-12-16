@@ -1,0 +1,160 @@
+<!--
+title: Meet the VAs | K3 Virtual Assistants for US Businesses
+description: Browse K3 virtual assistants with verified scorecards: certificates, a 3-day work simulation, verified typing speed and the US hours they work. Shortlist the ones you like and we set up interviews.
+active: hire-a-va
+-->
+<style>
+.mv-filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.mv-pill{min-height:44px;padding:10px 16px;border-radius:999px;font:inherit;font-size:.9rem;font-weight:700;cursor:pointer;background:#fff;color:var(--green);border:2px solid var(--border)}
+.mv-pill[aria-pressed="true"]{background:var(--green);color:#fff;border-color:var(--green)}
+.mv-row{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;margin-bottom:28px;font-size:.95rem;color:var(--muted)}
+.mv-row label{display:flex;align-items:center;gap:8px}
+.mv-row select{width:auto;padding:8px 10px}
+.mv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px}
+.mv-card{display:flex;flex-direction:column;gap:12px}
+.mv-head{display:flex;gap:14px;align-items:center}
+.mv-avatar{width:64px;height:64px;border-radius:50%;flex:none;object-fit:cover;background:var(--green);color:var(--gold);display:flex;align-items:center;justify-content:center;font-family:var(--heading);font-weight:700;font-size:1.4rem}
+.mv-card h3{margin:0}
+.mv-sub{margin:2px 0 0;color:var(--muted);font-size:.9rem}
+.mv-badges{display:flex;flex-wrap:wrap;gap:6px}
+.mv-badge{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:999px;background:var(--tint);color:var(--green)}
+.mv-badge.gold{background:var(--gold);color:var(--green-deep)}
+.mv-badge.muted{background:#f1efe8;color:#6b5a2a}
+.mv-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.mv-stats div{background:var(--tint);border-radius:10px;padding:8px 4px;font-size:.78rem;color:var(--muted)}
+.mv-stats b{display:block;font-family:var(--body);font-weight:700;font-size:.9rem;color:var(--green)}
+.mv-actions{display:flex;gap:10px;margin-top:auto;flex-wrap:wrap}
+.mv-actions .btn{flex:1;text-align:center;white-space:nowrap;padding-left:12px;padding-right:12px}
+.mv-bar{position:sticky;bottom:0;z-index:20;background:var(--green);color:#fff;box-shadow:0 -8px 24px rgba(0,0,0,.15);display:none}
+.mv-bar.show{display:block}
+.mv-bar .container{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
+.mv-empty{text-align:center;padding:36px}
+</style>
+
+<section class="hero page-hero">
+  <div class="container center">
+    <span class="pill">Meet the VAs</span>
+    <h1>Choose the VAs <em>You Want to Interview</em></h1>
+    <p class="lead">Every scorecard comes from K3's own records. Shortlist the VAs you like and we'll set up interviews, with a K3 rep on the call.</p>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="mv-filters" role="group" aria-label="Filter by specialty" id="mv-specs"></div>
+    <div class="mv-row">
+      <label for="mv-tz">Works my time zone
+        <select id="mv-tz"><option value="">Any</option><option>Eastern (ET)</option><option>Central (CT)</option><option>Mountain (MT)</option><option>Pacific (PT)</option></select>
+      </label>
+      <label><input type="checkbox" id="mv-cert"> K3 Certified only</label>
+      <span id="mv-count" aria-live="polite"></span>
+    </div>
+    <div class="mv-grid" id="mv-grid"></div>
+    <div class="card mv-empty" id="mv-empty" hidden>
+      <h3 id="mv-empty-title">Loading the VAs…</h3>
+      <p id="mv-empty-text"></p>
+      <a class="btn btn-gold" href="/hire-a-va#request">Tell Us What You Need</a>
+    </div>
+    <p class="small center" style="margin-top:28px">VAs marked "Not yet K3 Certified" come from our staffing partner and are still finishing K3 certification. Every VA here chose to be listed and can withdraw at any time.</p>
+  </div>
+</section>
+
+<div class="mv-bar" id="mv-bar">
+  <div class="container">
+    <p style="margin:0"><strong>Your shortlist:</strong> <span id="mv-short"></span></p>
+    <a class="btn btn-gold" href="/hire-a-va#request">Request Interviews →</a>
+  </div>
+</div>
+
+<script>
+(function () {
+  var API = 'https://resumaire.com/api/hire/vas';
+  var KEY = 'k3_shortlist';
+  var SPECS = ['All', 'Medical Admin', 'Real Estate', 'Bookkeeping', 'Customer Success', 'Data Entry & Research', 'Social Media', 'AI-Powered Admin', 'CX & Mystery Shopping', 'Chatbot & Website Testing', 'General Admin'];
+  var state = { spec: 'All', tz: '', cert: false, vas: [] };
+
+  function el(tag, attrs, kids) {
+    var n = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) {
+      if (k === 'text') n.textContent = attrs[k];
+      else if (k === 'class') n.className = attrs[k];
+      else n.setAttribute(k, attrs[k]);
+    });
+    (kids || []).forEach(function (c) { if (c) n.appendChild(c); });
+    return n;
+  }
+  function shortlist() { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; } }
+  function saveShortlist(s) { try { localStorage.setItem(KEY, JSON.stringify(s.slice(0, 10))); } catch (e) {} }
+  function toggle(va) {
+    var s = shortlist();
+    var i = s.findIndex(function (x) { return x.id === va.id; });
+    if (i >= 0) s.splice(i, 1); else s.push({ id: va.id, name: va.name });
+    saveShortlist(s); render();
+  }
+  function avatar(va) {
+    if (va.photo) return el('img', { class: 'mv-avatar', src: va.photo, alt: 'Photo of ' + va.name, loading: 'lazy' });
+    return el('span', { class: 'mv-avatar', 'aria-hidden': 'true', text: va.initials });
+  }
+  function card(va, picked) {
+    var badges = el('div', { class: 'mv-badges' }, [
+      va.specialist ? el('span', { class: 'mv-badge gold', text: 'Specialist' }) : null,
+      va.certified ? el('span', { class: 'mv-badge', text: 'K3 Certified' }) : el('span', { class: 'mv-badge muted', text: 'Not yet K3 Certified' })
+    ]);
+    var stats = el('div', { class: 'mv-stats' }, [
+      el('div', {}, [el('b', { text: va.simulationPassed ? 'Passed' : '—' }), document.createTextNode('Simulation')]),
+      el('div', {}, [el('b', { text: va.typing ? va.typing.wpm + ' WPM' : '—' }), document.createTextNode('Typing')]),
+      el('div', {}, [el('b', { text: va.english || '—' }), document.createTextNode('English')])
+    ]);
+    var btn = el('button', { type: 'button', class: picked ? 'btn btn-gold' : 'btn btn-green', 'aria-pressed': String(picked), text: picked ? '✓ Shortlisted' : '+ Shortlist' });
+    btn.addEventListener('click', function () { toggle(va); });
+    return el('article', { class: 'card mv-card' }, [
+      el('div', { class: 'mv-head' }, [avatar(va), el('div', {}, [el('h3', { text: va.name }), el('p', { class: 'mv-sub', text: va.specialty + (va.experience ? ' · ' + va.experience : '') })])]),
+      badges,
+      el('p', { text: va.headline }),
+      stats,
+      el('p', { class: 'small', text: [va.usHours ? 'Hours: ' + va.usHours : '', va.tools.length ? 'Tools: ' + va.tools.slice(0, 4).join(', ') : ''].filter(Boolean).join(' · ') }),
+      el('div', { class: 'mv-actions' }, [el('a', { class: 'btn btn-outline', href: '/hire-a-va/va?id=' + encodeURIComponent(va.id), text: 'View Profile' }), btn])
+    ]);
+  }
+  function render() {
+    var specs = document.getElementById('mv-specs');
+    specs.innerHTML = '';
+    SPECS.forEach(function (s) {
+      var b = el('button', { type: 'button', class: 'mv-pill', 'aria-pressed': String(state.spec === s), text: s });
+      b.addEventListener('click', function () { state.spec = s; render(); });
+      specs.appendChild(b);
+    });
+    var picked = shortlist();
+    var shown = state.vas.filter(function (v) {
+      return (state.spec === 'All' || v.specialty === state.spec || v.otherSpecialties.indexOf(state.spec) >= 0) &&
+        (!state.tz || v.timeZones.indexOf(state.tz) >= 0) && (!state.cert || v.certified);
+    });
+    var grid = document.getElementById('mv-grid');
+    grid.innerHTML = '';
+    shown.forEach(function (v) { grid.appendChild(card(v, picked.some(function (p) { return p.id === v.id; }))); });
+    document.getElementById('mv-count').textContent = state.vas.length ? 'Showing ' + shown.length + ' of ' + state.vas.length + ' VAs' : '';
+    var empty = document.getElementById('mv-empty');
+    if (!state.vas.length || !shown.length) {
+      empty.hidden = false;
+      document.getElementById('mv-empty-title').textContent = state.vas.length ? 'No VA matches those filters yet' : 'Our first VAs are joining the directory now';
+      document.getElementById('mv-empty-text').textContent = 'Tell us what you need and we will match you with VAs who fit, usually within one business day.';
+    } else empty.hidden = true;
+    var bar = document.getElementById('mv-bar');
+    bar.className = picked.length ? 'mv-bar show' : 'mv-bar';
+    document.getElementById('mv-short').textContent = picked.map(function (p) { return p.name; }).join(', ');
+  }
+  document.getElementById('mv-tz').addEventListener('change', function (e) { state.tz = e.target.value; render(); });
+  document.getElementById('mv-cert').addEventListener('change', function (e) { state.cert = e.target.checked; render(); });
+  render();
+  fetch(API).then(function (r) { return r.json(); }).then(function (j) {
+    state.vas = Array.isArray(j.vas) ? j.vas : [];
+    // Drop shortlisted VAs who are no longer listed.
+    saveShortlist(shortlist().filter(function (p) { return state.vas.some(function (v) { return v.id === p.id; }); }));
+    render();
+  }).catch(function () {
+    document.getElementById('mv-empty').hidden = false;
+    document.getElementById('mv-empty-title').textContent = 'We could not load the VAs just now';
+    document.getElementById('mv-empty-text').textContent = 'Please try again in a minute, or tell us what you need and we will match you.';
+  });
+})();
+</script>

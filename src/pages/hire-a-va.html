@@ -36,8 +36,8 @@ active: hire-a-va
     <h1>See Your VA Work<br><em>Before You Hire Them</em></h1>
     <p class="lead">Trained and certified by a US hiring manager, tested in a 3-day work simulation, and interviewed with a K3 rep on the call. Then managed by our US team, with one monthly invoice.</p>
     <div class="btn-row">
-      <a class="btn btn-gold" href="#request">Get Matched With a VA</a>
-      <a class="btn btn-outline" href="#pricing">See Plans &amp; Pricing</a>
+      <a class="btn btn-gold" href="/hire-a-va/vas">Meet the VAs</a>
+      <a class="btn btn-outline" href="#request">Get Matched With a VA</a>
     </div>
     <div class="btn-row"><a class="btn btn-outline btn-sm" href="{{BOOK}}">Book a Free 15-Minute Call</a></div>
   </div>
@@ -71,6 +71,7 @@ active: hire-a-va
         <li>Typing speed, English level, and internet and power backup</li>
         <li>The US hours they work</li>
       </ul>
+      <div class="btn-row" style="justify-content:flex-start"><a class="btn btn-green" href="/hire-a-va/vas">Browse the VAs</a></div>
     </div>
     <div class="card center">
       <span class="eyebrow">Example Scorecard</span>
@@ -246,6 +247,7 @@ active: hire-a-va
           <div class="field"><label for="hv-company">Business name</label><input type="text" id="hv-company" name="company" maxlength="160" autocomplete="organization"></div>
           <div class="field"><label for="hv-phone">Phone</label><input type="tel" id="hv-phone" name="phone" maxlength="40" autocomplete="tel"></div>
         </div>
+        <p class="small" id="hv-shortlist" hidden></p>
         <div class="hv-hp" aria-hidden="true"><label for="hv-website">Leave this empty</label><input type="text" id="hv-website" name="website" tabindex="-1" autocomplete="off"></div>
         <button type="submit" class="btn btn-gold" id="hv-submit">Request a VA</button>
         <p class="small" style="margin-top:12px">We use your details only to reply about your request. See our <a href="/privacy">Privacy Policy</a>.</p>
@@ -293,6 +295,13 @@ active: hire-a-va
   document.querySelectorAll('a[data-plan]').forEach(function (a) {
     a.addEventListener('click', function () { document.getElementById('hv-plan').value = a.getAttribute('data-plan'); });
   });
+  // VAs the client shortlisted on the Meet the VAs page.
+  function shortlistNames() {
+    try { return (JSON.parse(localStorage.getItem('k3_shortlist') || '[]') || []).map(function (p) { return String(p.name || '').slice(0, 60); }).filter(Boolean).slice(0, 10); } catch (e) { return []; }
+  }
+  var sl = document.getElementById('hv-shortlist');
+  var names = shortlistNames();
+  if (names.length) { sl.hidden = false; sl.textContent = 'Your shortlist: ' + names.join(', ') + '. We will set up interviews with these VAs.'; }
   var msg = document.getElementById('hv-msg');
   function fail(text, fieldName) {
     msg.className = 'hv-msg err'; msg.textContent = text;
@@ -309,6 +318,7 @@ active: hire-a-va
     }
     var data = {};
     ['tasks', 'plan', 'timeZone', 'tools', 'startDate', 'name', 'email', 'company', 'phone', 'website'].forEach(function (n) { data[n] = form.elements[n].value; });
+    data.shortlist = shortlistNames();
     data.source = 'k3professionalservices.com/hire-a-va';
     data.startedAt = started;
     var btn = document.getElementById('hv-submit');
@@ -317,6 +327,7 @@ active: hire-a-va
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (res) {
         if (res.ok && res.j.ok) {
+          try { localStorage.removeItem('k3_shortlist'); } catch (e) {}
           form.style.display = 'none';
           var done = document.getElementById('hv-done');
           done.className = 'card hv-done show'; done.focus();

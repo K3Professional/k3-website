@@ -500,16 +500,18 @@ TOKENS["{{TESTIMONIALS}}"] = testimonials_section(read_testimonials())
 TOKENS["{{CREDENTIALS}}"] = credentials_block()
 
 sitemap = []
-for f in sorted((SRC / "pages").glob("*.html")):
+# Pages may sit in folders: src/pages/hire-a-va/vas.html -> /hire-a-va/vas
+for f in sorted((SRC / "pages").rglob("*.html")):
     meta, body = read_meta(f.read_text())
-    stem = f.stem
+    rel = f.relative_to(SRC / "pages").as_posix()
+    stem = rel[:-len(".html")]
     meta["path"] = "/" if stem == "index" else "/" + stem
     if stem == "404":
         meta["path"], meta["noindex"] = "/404", True
     faq = faq_from_body(body)
     if faq:
         meta["faq"] = faq
-    write_page(f.name, meta, body)
+    write_page(rel, meta, body)
     if not meta.get("noindex"):
         sitemap.append((DOMAIN + meta["path"], meta.get("date", BUILT)))
 
