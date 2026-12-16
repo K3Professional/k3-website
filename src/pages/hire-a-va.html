@@ -4,27 +4,22 @@ description: K3-certified virtual assistants for US businesses. Tested in a 3-da
 active: hire-a-va
 -->
 <style>
-.hero .card{color:var(--ink)}
-.hero .card .small{color:var(--muted)}
-.hv-six{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
-.hv-score{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;font-size:.95rem}
-.hv-score div{background:var(--tint);border-radius:10px;padding:10px 12px}
-.hv-score b{display:block;font-size:1.25rem;color:var(--green)}
-.hv-strip{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:center;font-weight:600;color:var(--green);padding:20px 0}
-.hv-plan{display:flex;flex-direction:column;gap:8px}
-.hv-plan .amt{font-size:2.4rem;font-weight:700;color:var(--green);line-height:1.1;margin:6px 0 0}
-.hv-plan .amt span{font-size:1rem;font-weight:500;color:var(--muted)}
-.hv-plan.featured{background:var(--green);color:#fff}
-.hv-plan.featured .amt{color:var(--gold)}
-.hv-plan.featured .amt span,.hv-plan.featured .muted{color:#d6e4de}
-.hv-plan .btn{margin-top:auto;text-align:center}
-.hv-spec{border:2px solid var(--gold)}
-.hv-spec-prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:center}
-.hv-spec-prices div{background:var(--tint);border-radius:12px;padding:12px 6px}
-.hv-spec-prices b{display:block;font-size:1.4rem;color:var(--green)}
-.hv-steps{counter-reset:s;list-style:none;padding:0;margin:0}
-.hv-steps li{counter-increment:s}
-.hv-steps li::before{content:counter(s);display:inline-flex;width:40px;height:40px;border-radius:50%;background:var(--green);color:#fff;align-items:center;justify-content:center;font-weight:700;margin-bottom:12px}
+.hv-score{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;text-align:left}
+.hv-score div{background:var(--tint);border-radius:10px;padding:12px 14px;color:var(--ink)}
+.hv-score b{display:block;font-family:var(--heading);font-size:1.5rem;color:var(--green);line-height:1.2}
+.hv-va{display:flex;align-items:center;gap:14px;margin-bottom:18px;text-align:left}
+.hv-va .avatar{width:58px;height:58px;border-radius:50%;background:var(--green);color:var(--gold);display:flex;align-items:center;justify-content:center;font-family:var(--heading);font-weight:700;font-size:1.3rem;flex:none}
+.hv-va .badge{display:inline-block;margin-top:4px;background:var(--gold);color:var(--green-deep);font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:999px}
+.hv-call{display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--tint);text-align:left;color:var(--ink)}
+.hv-call .play{width:40px;height:40px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;flex:none}
+.hv-call .bar{height:5px;border-radius:3px;background:var(--border);margin-top:6px}
+.hv-spec-prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:8px 0 16px}
+.hv-spec-prices div{border-radius:12px;padding:14px 6px;background:var(--tint)}
+.hv-spec-prices b{display:block;font-family:var(--heading);font-size:1.7rem;color:var(--green)}
+.hv-three{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.dark .hv-spec-prices div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18)}
+.dark .hv-spec-prices b{color:var(--gold)}
+.dark .hv-spec-prices .small{color:#e3ece8}
 .hv-form .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 18px}
 .hv-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .hv-msg{display:none;padding:14px 16px;border-radius:10px;margin-top:14px}
@@ -33,46 +28,148 @@ active: hire-a-va
 .hv-done.show{display:block}
 </style>
 
-<section class="hero page-hero">
+<section class="hero">
+  <img class="bg" src="/images/hero-career-development.webp" alt="A business owner in a green suit holding a clipboard, looking out over the city">
+  <div class="container center">
+    <img class="logo" src="{{LOGO}}" alt="K3 Professional Services Logo">
+    <span class="pill">Virtual Assistants for US Businesses</span>
+    <h1>See Your VA Work<br><em>Before You Hire Them</em></h1>
+    <p class="lead">Trained and certified by a US hiring manager, tested in a 3-day work simulation, and interviewed with a K3 rep on the call. Then managed by our US team, with one monthly invoice.</p>
+    <div class="btn-row">
+      <a class="btn btn-gold" href="#request">Get Matched With a VA</a>
+      <a class="btn btn-outline" href="#pricing">See Plans &amp; Pricing</a>
+    </div>
+    <div class="btn-row"><a class="btn btn-outline btn-sm" href="{{BOOK}}">Book a Free 15-Minute Call</a></div>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow">The K3 Difference</span>
+      <h2>Proof, Not Promises</h2>
+      <p class="lead">Most agencies ask you to trust their screening. We show you the evidence, so you can check every VA yourself.</p>
+    </div>
+    <div class="grid g3">
+      <div class="card feature"><div class="num">01</div><h3>A Scorecard You Can Verify</h3><p>Every K3 VA has a certificate number and a simulation result, scored by a person against a written rubric. Anyone can check the certificate.</p></div>
+      <div class="card feature"><div class="num">02</div><h3>Hear Them With a Client</h3><p>Listen to a recorded mock client call: an upset customer, a schedule change, a tricky request. You hear their English and judgment before you meet them.</p></div>
+      <div class="card feature"><div class="num">03</div><h3>Tested on the Job</h3><p>Three days of real VA work: inbox, calendar, customer replies and a written report. Plus a timed typing test and an internet and backup-power check.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="tint">
   <div class="container split">
     <div>
-      <span class="pill">Virtual assistants for US businesses</span>
-      <h1>See your VA work <em>before</em> you hire them.</h1>
-      <p class="lead">Every K3 virtual assistant is trained and certified by a US hiring manager and tested in a 3-day work simulation. You see their scorecard and hear a recorded mock client call, then interview them with a K3 rep on the call.</p>
-      <div class="btn-row">
-        <a class="btn btn-gold" href="#request">Get matched with a VA</a>
-        <a class="btn btn-outline" href="{{BOOK}}">Book a free 15-minute call</a>
-      </div>
+      <span class="eyebrow">What You See Before You Interview</span>
+      <h2>Every VA Comes With a Scorecard</h2>
+      <p class="lead">No guessing from a resume. Before you meet anyone, you see how they did on real work, checked by our team.</p>
+      <ul class="ticks">
+        <li>Their K3 certificate and specialty certificates</li>
+        <li>Their 3-day work simulation result</li>
+        <li>A recorded mock client call you can listen to</li>
+        <li>Typing speed, English level, and internet and power backup</li>
+        <li>The US hours they work</li>
+      </ul>
     </div>
-    <div class="card">
-      <span class="eyebrow">What you see for every VA</span>
-      <p class="small" style="margin:0 0 12px">Example scorecard. Real ones come from K3's records, scored by a person.</p>
+    <div class="card center">
+      <span class="eyebrow">Example Scorecard</span>
+      <div class="hv-va">
+        <span class="avatar" aria-hidden="true">MS</span>
+        <div><h3 style="margin:0">Maria S.</h3><span class="small">Medical Admin VA</span><br><span class="badge">Specialist</span></div>
+      </div>
       <div class="hv-score">
         <div><b>Passed</b>3-day work simulation</div>
         <div><b>18 / 20</b>specialty practical test</div>
         <div><b>52 WPM</b>timed typing, 98% accurate</div>
         <div><b>9–5 ET</b>works your hours</div>
       </div>
+      <div class="hv-call" aria-label="Example recorded call">
+        <span class="play" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg></span>
+        <div style="flex:1"><b>Recorded call: an upset patient</b><div class="bar"></div></div>
+        <span class="small">2:14</span>
+      </div>
+      <p class="small" style="margin-top:14px">An example to show the layout, not a real VA.</p>
     </div>
   </div>
 </section>
 
-<div class="tint">
-  <div class="container hv-strip">
-    <span>✓ 60-day fit guarantee</span><span>✓ A K3 rep sits in every interview</span><span>✓ One monthly invoice from a US company</span><span>✓ Minority women-owned, based in Florida</span>
-  </div>
-</div>
-
 <section>
   <div class="container">
     <div class="section-head center">
-      <span class="eyebrow">What most agencies don't show you</span>
-      <h2>Proof, not promises. Check every VA yourself.</h2>
+      <span class="eyebrow">Specialties</span>
+      <h2>A VA for the Work You Need Done</h2>
+      <p class="lead">Every VA holds the Certified K3 VA credential. Specialists add a K3 certificate in their field.</p>
+    </div>
+    <div class="grid g3 hv-three">
+      <div class="card"><h3>Medical Admin</h3><p class="meta">Specialist</p><p>Scheduling, insurance checks, patient messages and HIPAA basics.</p></div>
+      <div class="card"><h3>Real Estate</h3><p class="meta">Specialist</p><p>Listings, lead follow-up, contract-to-closing deadlines and fair housing.</p></div>
+      <div class="card"><h3>Bookkeeping</h3><p class="meta">Specialist</p><p>Categorizing, reconciling, invoices and late-payment follow-up.</p></div>
+      <div class="card"><h3>Customer Success</h3><p>Email and chat support that keeps your customers coming back.</p></div>
+      <div class="card"><h3>Data Entry &amp; Research</h3><p>Clean lists, CRM updates and research with a source for every row.</p></div>
+      <div class="card"><h3>Social Media &amp; More</h3><p>Content calendars, AI-assisted drafts checked by a person, and testing your customer experience.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="how">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow">The Process</span>
+      <h2>Four Steps. We Handle the Rest.</h2>
+    </div>
+    <div class="grid g4">
+      <div class="card"><div class="num">01</div><h3>Tell Us What You Need</h3><p>A free 15-minute call: your tasks, tools, hours and time zone. We recommend a plan.</p></div>
+      <div class="card"><div class="num">02</div><h3>Meet 2–3 Matched VAs</h3><p>Compare their scorecards and call recordings side by side.</p></div>
+      <div class="card"><div class="num">03</div><h3>Interview With a K3 Rep</h3><p>Short video interviews. One of our team sits in, so nothing gets lost.</p></div>
+      <div class="card"><div class="num">04</div><h3>Start Working</h3><p>Onboarding checklist, weekly hour logs, team-lead check-ins, backup cover and one invoice.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="tint" id="pricing">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow">Plans &amp; Pricing</span>
+      <h2>Simple Monthly Plans</h2>
+      <p class="lead">Paid in advance, with a 3-month minimum. No payment until you've met your VA and signed with K3.</p>
     </div>
     <div class="grid g3">
-      <div class="card"><h3>A scorecard you can verify</h3><p>Each VA has a K3 credential with a certificate number and their simulation result, scored by a person against a written rubric. Anyone can check the certificate.</p></div>
-      <div class="card"><h3>Hear them with a client</h3><p>Listen to a recorded mock client call: an upset customer, a schedule change, a tricky request. You hear their English and judgment before you meet them.</p></div>
-      <div class="card"><h3>Tested on the job, not a quiz</h3><p>Three days of real VA work: inbox, calendar, customer replies and a written report. Plus a timed typing test and an internet and backup-power check.</p></div>
+      <div class="card feature"><h3>Starter</h3><p class="price">$480<span class="small"> / month</span></p><p>About 10 hours a week (40 hours a month), $12.00 an hour.</p><p class="meta">Best for: inbox and scheduling help</p><a class="btn btn-outline" style="margin-top:20px" href="#request" data-plan="General VA · Starter, about 10 hrs a week ($480/mo)">Start With Starter</a></div>
+      <div class="card feature"><h3>Growth</h3><p class="price">$849<span class="small"> / month</span></p><p>About 20 hours a week (80 hours a month), $10.61 an hour.</p><p class="meta">Most popular</p><a class="btn btn-gold" style="margin-top:20px" href="#request" data-plan="General VA · Growth, about 20 hrs a week ($849/mo)">Choose Growth</a></div>
+      <div class="card feature"><h3>Dedicated</h3><p class="price">$1,499<span class="small"> / month</span></p><p>Full time, about 40 hours a week (160 hours a month), $9.37 an hour.</p><p class="meta">Best for: a full-time right hand</p><a class="btn btn-outline" style="margin-top:20px" href="#request" data-plan="General VA · Dedicated, full time ($1,499/mo)">Go Dedicated</a></div>
+    </div>
+    <div class="grid g3" style="margin-top:24px">
+      <div class="card"><h3>Flex Hours</h3><p>Prepaid blocks of 20 hours ($260) or 40 hours ($520) at $13 an hour, $15 for specialists. No long-term commitment; blocks last 60 days.</p></div>
+      <div class="card"><h3>Placement Fee: $299</h3><p>One time. Waived when you choose a 6-month plan. Covers matching, interviews with a K3 rep and onboarding.</p></div>
+      <div class="card"><h3>60-Day Fit Guarantee</h3><p>Not the right fit in the first 60 days? We swap your VA once, with no new placement fee.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="container split">
+    <div>
+      <span class="eyebrow">Specialist VAs</span>
+      <h2>Medical Admin, Bookkeeping and Real Estate</h2>
+      <p class="lead">For work that touches patient privacy, money or contract deadlines. Every specialist has proven they can do it.</p>
+      <p class="price-hero">From $560 a month</p>
+      <ul class="ticks">
+        <li>Certified K3 VA plus a K3 specialty certificate</li>
+        <li>Passed that field's must-pass safety test</li>
+        <li>At least a year of real experience in the field, checked by K3</li>
+        <li>Medical specialists sign K3's patient-privacy agreement</li>
+      </ul>
+      <div class="btn-row"><a class="btn btn-gold" href="#request" data-plan="Specialist VA · Growth, about 20 hrs a week ($999/mo)">Request a Specialist</a></div>
+    </div>
+    <div class="card center">
+      <p>Specialist plans, same hours and terms</p>
+      <div class="hv-spec-prices">
+        <div><b>$560</b><span class="small">Starter</span></div>
+        <div><b>$999</b><span class="small">Growth</span></div>
+        <div><b>$1,799</b><span class="small">Dedicated</span></div>
+      </div>
+      <p class="small">Flex hours for specialists: $15 an hour.</p>
     </div>
   </div>
 </section>
@@ -80,61 +177,23 @@ active: hire-a-va
 <section class="tint">
   <div class="container">
     <div class="section-head center">
-      <span class="eyebrow">Specialists</span>
-      <h2>VAs for the work you need done</h2>
-      <p class="lead" style="margin:0 auto">Every VA holds the Certified K3 VA credential. Specialists add a K3 certificate in their field.</p>
+      <span class="eyebrow">Meet the Team</span>
+      <h2>A Real Person on Every Interview</h2>
+      <p class="lead">K3 is a minority women-owned company based in Florida. One of us joins every interview with your VA, and we stay your point of contact after they start.</p>
     </div>
-    <div class="grid hv-six">
-      <div class="card"><h3>Medical Admin</h3><p>Scheduling, insurance checks, patient messages, HIPAA basics.</p></div>
-      <div class="card"><h3>Real Estate</h3><p>Listings, lead follow-up, contract-to-closing deadlines, fair housing.</p></div>
-      <div class="card"><h3>Bookkeeping</h3><p>Categorizing, reconciling, invoices and late-payment follow-up.</p></div>
-      <div class="card"><h3>Customer Success</h3><p>Email and chat support that keeps your customers.</p></div>
-      <div class="card"><h3>Data Entry &amp; Research</h3><p>Clean lists, CRM updates and research with sources.</p></div>
-      <div class="card"><h3>Social Media, AI-Powered Admin and more</h3><p>Content calendars, faster drafts checked by a person, and testing your customer experience.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="how">
-  <div class="container">
-    <div class="section-head center"><h2>From first call to first task</h2></div>
-    <ol class="hv-steps grid g4">
-      <li class="card"><h3>Tell us what's eating your week</h3><p>Your tasks, tools, hours and time zone. We recommend a plan.</p></li>
-      <li class="card"><h3>Meet 2–3 matched VAs</h3><p>Compare their scorecards and call recordings.</p></li>
-      <li class="card"><h3>Interview with a K3 rep</h3><p>Short video interviews. We sit in, so nothing gets lost.</p></li>
-      <li class="card"><h3>Start. We manage the rest.</h3><p>Onboarding checklist, weekly hour logs, team-lead check-ins, backup cover and one invoice.</p></li>
-    </ol>
-  </div>
-</section>
-
-<section id="pricing" class="tint">
-  <div class="container">
-    <div class="section-head center">
-      <span class="eyebrow">Pricing</span>
-      <h2>Simple monthly plans</h2>
-      <p class="lead" style="margin:0 auto">Paid in advance, 3-month minimum.</p>
-    </div>
-    <div class="grid g3">
-      <div class="card hv-plan"><h3>Starter</h3><p class="muted">About 10 hours a week</p><p class="amt">$480<span> / month</span></p><p class="small">40 hours · $12.00 an hour</p><a class="btn btn-outline" href="#request" data-plan="General VA · Starter, about 10 hrs a week ($480/mo)">Start with Starter</a></div>
-      <div class="card hv-plan featured"><span class="pill" style="align-self:flex-start">Most popular</span><h3>Growth</h3><p class="muted">About 20 hours a week</p><p class="amt">$849<span> / month</span></p><p class="small muted">80 hours · $10.61 an hour</p><a class="btn btn-gold" href="#request" data-plan="General VA · Growth, about 20 hrs a week ($849/mo)">Choose Growth</a></div>
-      <div class="card hv-plan"><h3>Dedicated</h3><p class="muted">Full time, about 40 hours a week</p><p class="amt">$1,499<span> / month</span></p><p class="small">160 hours · $9.37 an hour</p><a class="btn btn-outline" href="#request" data-plan="General VA · Dedicated, full time ($1,499/mo)">Go Dedicated</a></div>
-    </div>
-    <div class="card hv-spec split" style="margin-top:24px;align-items:center">
-      <div>
-        <span class="eyebrow">Specialist VAs</span>
-        <h3>Medical Admin, Bookkeeping and Real Estate</h3>
-        <p>For work that touches patient privacy, money or contract deadlines. Every specialist holds the K3 specialty certificate, passed its must-pass safety test, and has at least a year of real experience in the field, checked by K3.</p>
+    <div class="grid g2 team">
+      <div class="card">
+        <img src="/images/keiandra.webp" alt="Keiandra, Founder">
+        <h3>Keiandra</h3>
+        <p class="role">Founder</p>
+        <p>For more than 15 years, I've been the one reading the resumes, conducting the interviews, and making the hiring decisions. I set the standard every K3 VA has to meet, and I sit in on client interviews.</p>
       </div>
-      <div class="hv-spec-prices">
-        <div><b>$560</b><span class="small">Starter</span></div>
-        <div><b>$999</b><span class="small">Growth</span></div>
-        <div><b>$1,799</b><span class="small">Dedicated</span></div>
+      <div class="card">
+        <img src="/images/jamillah.webp" alt="Jamillah, COO">
+        <h3>Jamillah</h3>
+        <p class="role">COO &amp; Career Developer</p>
+        <p>For more than 10 years, I've designed training programs and coached people through real-time feedback. I run the K3 VA training track, and I make sure every placement gets structured, high-quality support.</p>
       </div>
-    </div>
-    <div class="grid g3" style="margin-top:24px">
-      <div class="card"><h3>Flex hours</h3><p>Prepaid blocks of 20 hours ($260) or 40 hours ($520) at $13 an hour, $15 for specialists. No long-term commitment; blocks last 60 days.</p></div>
-      <div class="card"><h3>Placement fee: $299</h3><p>One time. Waived when you choose a 6-month plan. Covers matching, interviews with a K3 rep and onboarding.</p></div>
-      <div class="card" style="border:1px solid var(--gold)"><h3>60-day fit guarantee</h3><p>Not the right fit in the first 60 days? We swap your VA once, with no new placement fee.</p></div>
     </div>
   </div>
 </section>
@@ -142,8 +201,8 @@ active: hire-a-va
 <section id="request">
   <div class="container split" style="align-items:flex-start">
     <div>
-      <span class="eyebrow">Get matched</span>
-      <h2>Tell us what you need</h2>
+      <span class="eyebrow">Get Matched</span>
+      <h2>Tell Us What You Need</h2>
       <p class="lead">Takes 2 minutes. We reply within one business day with times for a free call or interviews.</p>
       <ul class="ticks">
         <li>Interviews with a K3 rep on the call</li>
@@ -152,7 +211,7 @@ active: hire-a-va
         <li>Team-lead check-ins and backup cover</li>
         <li>No payment until you've met your VA and signed</li>
       </ul>
-      <p class="small">Rather talk first? <a href="{{BOOK}}" style="color:var(--gold)">Book a free 15-minute call.</a></p>
+      <p class="small">Rather talk first? <a href="{{BOOK}}" style="color:var(--gold-dark)">Book a free 15-minute call.</a></p>
     </div>
     <div>
       <form class="card hv-form" id="hv-form" novalidate data-api="https://resumaire.com/api/hire/requests">
@@ -193,8 +252,8 @@ active: hire-a-va
         <p class="hv-msg" id="hv-msg" role="alert"></p>
       </form>
       <div class="card hv-done" id="hv-done" tabindex="-1">
-        <span class="eyebrow">Request received</span>
-        <h3>Thank you. Here's what happens next.</h3>
+        <span class="eyebrow">Request Received</span>
+        <h3>Thank You. Here's What Happens Next.</h3>
         <ol>
           <li>Within one business day, we email you to set up a call or interviews.</li>
           <li>You meet 2–3 matched VAs on video, with a K3 rep on the call.</li>
@@ -207,9 +266,12 @@ active: hire-a-va
   </div>
 </section>
 
-<section class="tint">
+<section class="tint" id="faq">
   <div class="container narrow">
-    <h2>Questions clients ask</h2>
+    <div class="section-head center">
+      <span class="eyebrow">FAQ</span>
+      <h2>Questions Clients Ask</h2>
+    </div>
     <details class="faq"><summary>Who do I sign with and pay?</summary><p>K3 Professional Services, a US company. You sign one K3 client agreement and get one monthly invoice. We handle your VA's pay and paperwork.</p></details>
     <details class="faq"><summary>Will my VA work my hours?</summary><p>Yes. We match you with a VA who works your US business hours, which is their evening in the Philippines.</p></details>
     <details class="faq"><summary>How do you protect my data and passwords?</summary><p>Every VA signs an NDA, uses a K3 email address and follows our access checklist. We recommend a password manager and remove all access the day work ends. For medical offices, we discuss a Business Associate Agreement before work starts.</p></details>
