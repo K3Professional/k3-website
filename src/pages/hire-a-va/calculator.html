@@ -135,7 +135,7 @@ active: hire-a-va
     $('hc-k3').textContent = price ? money(price) + ' / month' : 'Let\'s talk';
     $('hc-uscost').textContent = money(month * us) + ' / month';
     $('hc-value').textContent = money(month * mine) + ' / month';
-    $('hc-note').textContent = 'An estimate, before taxes. Plans are paid monthly in advance with a 3-month minimum and a one-time $299 placement fee (waived on 6-month plans).';
+    $('hc-note').textContent = 'An estimate, before taxes. Plans are paid monthly in advance with a 3-month minimum and a one-time $299 placement fee (waived on 6-month plans). Prefer no commitment? Pay as you go at $13 an hour ($15 for specialists).';
     last = { week: week, month: month, plan: $('hc-plan').textContent, price: $('hc-k3').textContent, picked: picked, spec: spec };
   }
   box.addEventListener('input', calc);
