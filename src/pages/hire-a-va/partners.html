@@ -1,0 +1,77 @@
+<!--
+title: Referral Partners | Help Your Clients Get Trusted VA Support | K3
+description: CPAs, billing consultants, real estate brokers, business coaches and chambers of commerce: introduce your clients to K3's trained, tested virtual assistants, managed by a US team.
+active: hire-a-va
+-->
+<style>
+.lead-msg{display:none;padding:12px 14px;border-radius:10px;margin-top:12px}
+.lead-msg.err{display:block;background:#fdf3f2;border:1px solid #f0c9c4;color:#8a1f15}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.lf .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 16px}
+</style>
+
+<section class="hero page-hero">
+  <div class="container center">
+    <span class="pill">Referral Partners</span>
+    <h1>Your Clients Need Help. <em>Send Them Somewhere Safe.</em></h1>
+    <p class="lead">You see which clients are drowning in admin before anyone else does. K3 gives them trained, tested virtual assistants, with a US team you can vouch for.</p>
+    <div class="btn-row"><a class="btn btn-gold" href="#request">Become a Referral Partner</a></div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-head center"><span class="eyebrow">Who We Work With</span><h2>Partners Who See the Need First</h2></div>
+    <div class="grid g4">
+      <div class="card"><h3>CPAs &amp; Bookkeepers</h3><p>Clients with messy books all year and a rush at tax time.</p></div>
+      <div class="card"><h3>Medical Billing Consultants</h3><p>Practices losing time and money to scheduling gaps and insurance checks.</p></div>
+      <div class="card"><h3>Real Estate Brokers</h3><p>Agents who can't answer every lead or track every deadline.</p></div>
+      <div class="card"><h3>Coaches &amp; Chambers</h3><p>Small business owners doing everything themselves.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="container split">
+    <div>
+      <span class="eyebrow">Why Partners Trust K3</span>
+      <h2>Your Name Stays Protected</h2>
+      <ul class="ticks">
+        <li>Every VA is trained, tested in a 3-day work simulation and checked by K3</li>
+        <li>Specialists pass a must-pass safety test for privacy, money or compliance</li>
+        <li>A K3 rep joins every interview, and a 60-day fit guarantee backs every placement</li>
+        <li>One US company handles the contract, billing and backup cover</li>
+      </ul>
+    </div>
+    <div class="card center">
+      <p>Minority women-owned, based in Florida</p>
+      <p class="big-stat">K3</p>
+      <p>Proof, not promises: clients see every VA's scorecard before they hire.</p>
+    </div>
+  </div>
+</section>
+
+<section id="request">
+  <div class="container narrow">
+    <form class="card lf" data-k3-lead data-source="k3professionalservices.com/hire-a-va/partners" data-default-tasks="REFERRAL PARTNER inquiry." data-done="pt-done" novalidate>
+      <h2>Let's Talk About Partnering</h2>
+      <div class="field"><label for="p-tasks">Who are your clients, and what admin do they struggle with? *</label><textarea id="p-tasks" name="tasks" required maxlength="4000"></textarea></div>
+      <div class="row">
+        <div class="field"><label for="p-name">Your name *</label><input type="text" id="p-name" name="name" required maxlength="120" autocomplete="name"></div>
+        <div class="field"><label for="p-email">Work email *</label><input type="email" id="p-email" name="email" required maxlength="200" autocomplete="email"></div>
+        <div class="field"><label for="p-company">Firm or organization *</label><input type="text" id="p-company" name="company" required maxlength="160" autocomplete="organization"></div>
+        <div class="field"><label for="p-phone">Phone</label><input type="tel" id="p-phone" name="phone" maxlength="40" autocomplete="tel"></div>
+      </div>
+      <div class="hp" aria-hidden="true"><label for="p-web">Leave this empty</label><input type="text" id="p-web" name="website" tabindex="-1" autocomplete="off"></div>
+      <button type="submit" class="btn btn-gold">Start the Conversation</button>
+      <p class="small" style="margin-top:12px">We'll reply within one business day to set up a short call about how referrals work.</p>
+      <p class="lead-msg" data-msg role="alert"></p>
+    </form>
+    <div class="card" id="pt-done" hidden tabindex="-1">
+      <span class="eyebrow">Thank You</span>
+      <h3>We'll Reply Within One Business Day.</h3>
+    </div>
+  </div>
+</section>
+
+<script src="/js/k3-lead-form.js" defer></script>

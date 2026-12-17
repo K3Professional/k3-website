@@ -1,0 +1,80 @@
+<!--
+title: Free Customer Experience Mini-Snapshot | See Where Customers Get Stuck | K3
+description: K3 contacts your business three times as an everyday customer, by phone, email or chat and on your website, then sends a one-page summary of where customers get stuck and what to fix first. Free, limited spots each month.
+active: hire-a-va
+-->
+<style>
+.lead-msg{display:none;padding:12px 14px;border-radius:10px;margin-top:12px}
+.lead-msg.err{display:block;background:#fdf3f2;border:1px solid #f0c9c4;color:#8a1f15}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.lf .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 16px}
+</style>
+
+<section class="hero page-hero">
+  <div class="container center">
+    <span class="pill">Free · Limited Spots Each Month</span>
+    <h1>See Your Business the Way <em>Your Customers Do</em></h1>
+    <p class="lead">Our trained testers contact your business three times as everyday customers. You get a one-page summary of where people get stuck, and what to fix first.</p>
+    <div class="btn-row"><a class="btn btn-gold" href="#request">Request My Free Mini-Snapshot</a></div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-head center"><span class="eyebrow">What We Do</span><h2>Three Real Customer Contacts</h2></div>
+    <div class="grid g3">
+      <div class="card"><div class="num">01</div><h3>A Phone Call</h3><p>We call your main line as a customer with a common question, and note the wait, the welcome, and whether the question got answered.</p></div>
+      <div class="card"><div class="num">02</div><h3>An Email or Chat</h3><p>We send a typical customer message by email, website chat or your chatbot, and track the reply time and quality.</p></div>
+      <div class="card"><div class="num">03</div><h3>A Website Task</h3><p>We try to do one key thing on your website, like booking, buying or finding information, and note where it gets confusing.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="tint">
+  <div class="container split">
+    <div>
+      <span class="eyebrow">What You Get</span>
+      <h2>A One-Page Summary</h2>
+      <ul class="ticks">
+        <li>What each contact was like, scored on speed, accuracy and friendliness</li>
+        <li>The top three things to fix first</li>
+        <li>An optional 15-minute call to walk through it</li>
+      </ul>
+      <p>Want help fixing what we find? A K3 virtual assistant can take on the replies, follow-ups and scheduling that slipped.</p>
+    </div>
+    <div class="card">
+      <span class="eyebrow">Good to Know</span>
+      <ul class="ticks" style="margin-top:12px">
+        <li>For US businesses with a public phone line, email or website</li>
+        <li>Free, with no obligation to buy anything</li>
+        <li>Limited spots each month, first come, first served</li>
+        <li>Your results stay private to you</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="request">
+  <div class="container narrow">
+    <form class="card lf" data-k3-lead data-source="k3professionalservices.com/hire-a-va/free-snapshot" data-default-tasks="FREE MINI-SNAPSHOT request." data-done="fs-done" novalidate>
+      <h2>Request Your Free Mini-Snapshot</h2>
+      <div class="field"><label for="f-tasks">Your website, and what customers usually contact you about *</label><textarea id="f-tasks" name="tasks" required maxlength="4000" placeholder="e.g. smithdental.com. Patients call to book cleanings and ask about insurance."></textarea></div>
+      <div class="row">
+        <div class="field"><label for="f-name">Your name *</label><input type="text" id="f-name" name="name" required maxlength="120" autocomplete="name"></div>
+        <div class="field"><label for="f-email">Work email *</label><input type="email" id="f-email" name="email" required maxlength="200" autocomplete="email"></div>
+        <div class="field"><label for="f-company">Business name *</label><input type="text" id="f-company" name="company" required maxlength="160" autocomplete="organization"></div>
+        <div class="field"><label for="f-phone">Business phone line we should call</label><input type="tel" id="f-phone" name="phone" maxlength="40"></div>
+      </div>
+      <div class="hp" aria-hidden="true"><label for="f-web">Leave this empty</label><input type="text" id="f-web" name="website" tabindex="-1" autocomplete="off"></div>
+      <button type="submit" class="btn btn-gold">Request My Free Mini-Snapshot</button>
+      <p class="small" style="margin-top:12px">We'll confirm your spot within one business day. See our <a href="/privacy">Privacy Policy</a>.</p>
+      <p class="lead-msg" data-msg role="alert"></p>
+    </form>
+    <div class="card" id="fs-done" hidden tabindex="-1">
+      <span class="eyebrow">Request Received</span>
+      <h3>Thank You. We'll Confirm Your Spot Within One Business Day.</h3>
+    </div>
+  </div>
+</section>
+
+<script src="/js/k3-lead-form.js" defer></script>

@@ -1,0 +1,152 @@
+<!--
+title: Hours-Back Calculator | How Much Time Could a VA Save You? | K3
+description: Tick the tasks eating your week and see how many hours a K3 virtual assistant could take off your plate, which plan fits, and how the cost compares with hiring in the US.
+active: hire-a-va
+-->
+<style>
+.hc-wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start}
+@media (max-width:900px){.hc-wrap{grid-template-columns:1fr}}
+.hc-task{display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--border)}
+.hc-task:last-child{border-bottom:0}
+.hc-task label{font-weight:600}
+.hc-task .hint{grid-column:1/-1;font-size:.88rem;color:var(--muted);margin:0}
+.hc-task input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--green)}
+.hc-task output{font-weight:700;color:var(--green);min-width:70px;text-align:right}
+.hc-rates{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:18px}
+.hc-rates label{font-weight:600;font-size:.95rem}
+.hc-rates input{width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;font:inherit}
+.hc-result{position:sticky;top:96px}
+.hc-big{font-family:var(--heading);font-size:3.2rem;color:var(--gold);line-height:1;margin:6px 0 2px}
+.hc-rows{display:grid;grid-template-columns:1fr auto;gap:10px 14px;margin:18px 0}
+.hc-rows dt{color:#d6e4de}
+.hc-rows dd{margin:0;font-weight:700;text-align:right}
+.hc-note{font-size:.85rem;color:#c9d8d2;margin:0}
+.lead-msg{display:none;padding:12px 14px;border-radius:10px;margin-top:12px}
+.lead-msg.err{display:block;background:#fdf3f2;border:1px solid #f0c9c4;color:#8a1f15}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+</style>
+
+<section class="hero page-hero">
+  <div class="container center">
+    <span class="pill">Hours-Back Calculator</span>
+    <h1>How Many Hours Could <em>a VA Give You Back?</em></h1>
+    <p class="lead">Move the sliders to match a typical week. You'll see the hours a K3 virtual assistant could take off your plate, the plan that fits, and how it compares with hiring in the US.</p>
+  </div>
+</section>
+
+<section>
+  <div class="container hc-wrap">
+    <div class="card">
+      <h2 style="font-size:1.6rem">Your Week, in Hours</h2>
+      <p class="small">Count only the work someone else could do with clear instructions.</p>
+      <div id="hc-tasks"></div>
+      <div class="hc-rates">
+        <label for="hc-mine">What an hour of your time is worth ($)<input id="hc-mine" type="number" min="0" step="5" value="75"></label>
+        <label for="hc-us">What a US assistant would cost you per hour ($)<input id="hc-us" type="number" min="0" step="1" value="25"></label>
+      </div>
+      <p class="small" style="margin-top:10px">Change both to your own numbers. For reference, published 2026 guides put US-based virtual assistants at roughly $25–75 an hour.</p>
+      <label style="display:flex;gap:10px;align-items:center;margin-top:16px;font-weight:600"><input type="checkbox" id="hc-spec" style="width:20px;height:20px"> I need a specialist (medical admin, bookkeeping or real estate)</label>
+    </div>
+
+    <div class="hc-result">
+      <div class="card" style="background:var(--green);color:#fff">
+        <span class="eyebrow">Your estimate</span>
+        <p class="hc-big" id="hc-hours">0</p>
+        <p style="margin:0;color:#e3ece8">hours a month you could hand off</p>
+        <dl class="hc-rows">
+          <dt>Plan that fits</dt><dd id="hc-plan">—</dd>
+          <dt>K3 price</dt><dd id="hc-k3">—</dd>
+          <dt>Same hours from a US assistant</dt><dd id="hc-uscost">—</dd>
+          <dt>Your time freed up, at your rate</dt><dd id="hc-value">—</dd>
+        </dl>
+        <p class="hc-note" id="hc-note">Move a slider to start.</p>
+      </div>
+      <div class="card" style="margin-top:20px">
+        <h3>Get a Plan Built Around These Numbers</h3>
+        <p class="small">We'll reply within one business day with a recommended plan and VAs who fit.</p>
+        <form data-k3-lead data-source="k3professionalservices.com/hire-a-va/calculator" data-done="hc-done" novalidate>
+          <div class="field"><label for="c-name">Your name *</label><input type="text" id="c-name" name="name" required maxlength="120" autocomplete="name"></div>
+          <div class="field"><label for="c-email">Work email *</label><input type="email" id="c-email" name="email" required maxlength="200" autocomplete="email"></div>
+          <div class="field"><label for="c-company">Business name</label><input type="text" id="c-company" name="company" maxlength="160" autocomplete="organization"></div>
+          <div class="hp" aria-hidden="true"><label for="c-web">Leave this empty</label><input type="text" id="c-web" name="website" tabindex="-1" autocomplete="off"></div>
+          <button type="submit" class="btn btn-gold">Send Me a Plan</button>
+          <p class="lead-msg" data-msg role="alert"></p>
+        </form>
+        <div id="hc-done" hidden tabindex="-1">
+          <p style="font-weight:700">Thank you! We'll reply within one business day.</p>
+          <p class="small">Want to look around meanwhile? <a href="/hire-a-va/vas">Meet the VAs</a>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var TASKS = [
+    ['inbox', 'Email and inbox', 'Sorting, replying to routine messages, follow-ups'],
+    ['calendar', 'Scheduling and calendar', 'Booking, rescheduling, reminders'],
+    ['support', 'Customer messages and support', 'Answering questions by email, chat or phone'],
+    ['admin', 'Data entry and admin', 'CRM updates, forms, spreadsheets, filing'],
+    ['books', 'Bookkeeping and invoices', 'Categorizing, receipts, invoices, chasing payments'],
+    ['social', 'Social media', 'Planning, creating and scheduling posts'],
+    ['research', 'Research and lists', 'Finding leads, suppliers or information'],
+    ['other', 'Other routine tasks', 'Anything you do the same way every week']
+  ];
+  var PLANS = [
+    { max: 10, name: 'Starter', hours: 40, general: 480, specialist: 560 },
+    { max: 20, name: 'Growth', hours: 80, general: 849, specialist: 999 },
+    { max: 40, name: 'Dedicated', hours: 160, general: 1499, specialist: 1799 }
+  ];
+  var box = document.getElementById('hc-tasks');
+  TASKS.forEach(function (t) {
+    var row = document.createElement('div');
+    row.className = 'hc-task';
+    row.innerHTML = '<label for="t-' + t[0] + '"></label><output id="o-' + t[0] + '">0 hrs/wk</output><p class="hint"></p><input type="range" id="t-' + t[0] + '" min="0" max="20" step="1" value="0">';
+    row.querySelector('label').textContent = t[1];
+    row.querySelector('.hint').textContent = t[2];
+    box.appendChild(row);
+  });
+  var $ = function (id) { return document.getElementById(id); };
+  var money = function (n) { return '$' + Math.round(n).toLocaleString('en-US'); };
+  var last = null;
+  function calc() {
+    var week = 0, picked = [];
+    TASKS.forEach(function (t) {
+      var v = Number($('t-' + t[0]).value);
+      $('o-' + t[0]).textContent = v + ' hrs/wk';
+      week += v;
+      if (v) picked.push(t[1] + ' (' + v + ' hrs/wk)');
+    });
+    var month = Math.round(week * 4.33);
+    var spec = $('hc-spec').checked;
+    var plan = PLANS.find(function (p) { return week <= p.max; });
+    var mine = Number($('hc-mine').value) || 0;
+    var us = Number($('hc-us').value) || 0;
+    $('hc-hours').textContent = month;
+    if (!week) {
+      ['hc-plan', 'hc-k3', 'hc-uscost', 'hc-value'].forEach(function (id) { $(id).textContent = '—'; });
+      $('hc-note').textContent = 'Move a slider to start.';
+      last = null;
+      return;
+    }
+    var price = plan ? (spec ? plan.specialist : plan.general) : null;
+    $('hc-plan').textContent = plan ? plan.name + (spec ? ' (Specialist)' : '') + ', ' + plan.hours + ' hrs/mo' : 'Dedicated, or two VAs';
+    $('hc-k3').textContent = price ? money(price) + ' / month' : 'Let\'s talk';
+    $('hc-uscost').textContent = money(month * us) + ' / month';
+    $('hc-value').textContent = money(month * mine) + ' / month';
+    $('hc-note').textContent = 'An estimate, before taxes. Plans are paid monthly in advance with a 3-month minimum and a one-time $299 placement fee (waived on 6-month plans).';
+    last = { week: week, month: month, plan: $('hc-plan').textContent, price: $('hc-k3').textContent, picked: picked, spec: spec };
+  }
+  box.addEventListener('input', calc);
+  ['hc-mine', 'hc-us', 'hc-spec'].forEach(function (id) { $(id).addEventListener('input', calc); $(id).addEventListener('change', calc); });
+  calc();
+  window.k3LeadExtra = function () {
+    if (!last) return { tasks: 'Used the hours-back calculator (no tasks entered yet).' };
+    return {
+      tasks: 'From the hours-back calculator: about ' + last.week + ' hrs/week (' + last.month + ' hrs/month). ' + last.picked.join('; ') + '. Suggested: ' + last.plan + ', ' + last.price + '.'
+    };
+  };
+})();
+</script>
+<script src="/js/k3-lead-form.js" defer></script>
